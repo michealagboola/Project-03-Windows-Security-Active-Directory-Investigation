@@ -4,22 +4,25 @@
 
 This project demonstrates a hands-on Security Operations Center (SOC) investigation using Active Directory, Windows Security Event Logs, and Wazuh SIEM within an isolated VirtualBox environment.
 
-The objective is to simulate, monitor, investigate, and document Windows authentication and Active Directory security activity from the perspective of a Tier 1 SOC Analyst.
+The objective is to simulate, monitor, investigate, and document Windows authentication and selected Active Directory security activities from the perspective of a Tier 1 SOC Analyst.
 
-Rather than focusing solely on Active Directory administration, this project emphasizes security monitoring, event analysis, alert validation, evidence collection, and investigation documentation.
+Rather than focusing solely on Active Directory administration, this project emphasizes security monitoring, event analysis, SIEM alert validation, evidence collection, and structured investigation documentation.
 
+The project is developed incrementally, with investigation findings and supporting evidence documented as each activity is completed and validated.
 ## 2. Project Objectives
 
 - Deploy a Windows Server 2022 Active Directory Domain Controller.
-- Configure a domain and Active Directory organizational structure.
+- Configure an Active Directory domain and organizational structure.
 - Create and manage domain users and security groups.
-- Monitor Windows Security Event Logs.
+- Monitor and analyze Windows Security Event Logs.
 - Configure and validate Windows authentication auditing.
 - Forward Domain Controller security events to Wazuh SIEM.
 - Investigate successful and failed authentication attempts.
-- Analyze account management and privilege-related events.
-- Correlate Windows event evidence with SIEM event data.
+- Develop the ability to investigate account management and privilege-related events.
+- Correlate Windows Security event evidence with SIEM data.
 - Document findings using a structured SOC investigation methodology.
+
+These objectives define the project's investigation scope. Additional event investigations will be documented as they are completed and validated.
 
 ## 3. Lab Environment
 
