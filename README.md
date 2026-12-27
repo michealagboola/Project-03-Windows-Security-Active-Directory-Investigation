@@ -237,21 +237,47 @@ The investigation demonstrated the ability to:
 - Evaluate SIEM alert metadata against underlying event evidence.
 - Document findings without overstating what the available evidence proves.
 
-
 ## 10. Evidence
 
-Investigation screenshots are stored in the `Screenshots/` directory.
+Investigation screenshots are stored in the repository's `Screenshots/` directory.
 
-### Authentication Investigation Evidence
+The evidence collection contains 32 screenshots covering the following areas:
 
-| Screenshot | Description |
-|---|---|
-| `25-wazuh-ad-failed-logon-4625a.png` | Wazuh failed authentication event |
-| `25-wazuh-ad-failed-logon-4625b.png` | Wazuh failed authentication event |
-| `26-windows-successful-unlock-4624.png` | Windows successful unlock evidence |
-| `27-wazuh-successful-unlock-4624.png` | Wazuh successful unlock ingestion |
+### A. Windows Server Deployment and Infrastructure
 
-Additional screenshots document the Active Directory configuration and account/group investigation.
+- Windows Server 2022 ISO verification and installation.
+- VirtualBox VM configuration.
+- Domain Controller network configuration.
+- Active Directory Domain Services installation and promotion.
+
+### B. Active Directory Configuration
+
+- Domain and DNS validation.
+- Organizational Unit creation.
+- Domain user creation.
+- Security group configuration.
+- Group membership verification.
+
+### C. Account Management and Security Events
+
+- Domain account creation (Event ID 4720).
+- Security group membership changes (Event ID 4728).
+- Windows audit policy verification.
+- Wazuh account management event ingestion and correlation.
+
+### D. Authentication Investigation Evidence
+
+| **Screenshot** | **Description** |
+| --- | --- |
+| 25-wazuh-ad-failed-logon-4625a.png | Wazuh failed authentication alert overview — Event ID 4625 |
+| 25-wazuh-ad-failed-logon-4625b.png | Wazuh failed authentication event details — status and subStatus codes |
+| 26-windows-successful-unlock-4624.png | Windows Security Event Viewer evidence of successful unlock — Event ID 4624 |
+| 27-wazuh-successful-unlock-4624.png | Wazuh ingestion and correlation of successful unlock — Event ID 4624 |
+
+The screenshots provide supporting evidence of infrastructure deployment, Active Directory configuration, security event collection, SIEM ingestion, and authentication investigation activities.
+
+Only activities supported by collected evidence are identified as completed investigations.
+
 
 ## 11. SOC Skills Demonstrated
 
