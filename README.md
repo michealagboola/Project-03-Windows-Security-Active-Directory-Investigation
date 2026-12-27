@@ -60,3 +60,55 @@ Rather than focusing solely on Active Directory administration, this project emp
 ```
 
 The Domain Controller forwards security events through its Wazuh agent to the Wazuh manager for centralized monitoring and investigation.
+
+
+## 5. Tools and Technologies
+
+- Windows Server 2022
+- Active Directory Domain Services (AD DS)
+- Active Directory Users and Computers
+- Group Policy Management
+- Windows Event Viewer
+- Windows PowerShell
+- Windows Advanced Audit Policy
+- Wazuh SIEM
+- Wazuh Agent
+- VirtualBox
+- MITRE ATT&CK
+- GitHub
+
+## 6. Windows Security Events Under Investigation
+
+| Event ID | Description |
+|---|---|
+| 4624 | Successful logon |
+| 4625 | Failed logon |
+| 4634 | Account logoff |
+| 4672 | Special privileges assigned to a new logon |
+| 4720 | User account created |
+| 4722 | User account enabled |
+| 4723 | Password change attempted |
+| 4724 | Password reset attempted |
+| 4725 | User account disabled |
+| 4726 | User account deleted |
+| 4728 | Member added to a security-enabled global group |
+| 4732 | Member added to a security-enabled local group |
+| 4740 | User account locked out |
+| 4768 | Kerberos authentication ticket requested |
+| 4769 | Kerberos service ticket requested |
+| 4771 | Kerberos pre-authentication failed |
+| 4776 | Domain controller attempted credential validation |
+
+These events represent the investigation scope. Not every listed event has been generated or validated.
+
+## 7. Investigation Workflow
+
+1. Generate or identify security activity.
+2. Collect Windows Security Event Logs.
+3. Verify Wazuh agent connectivity and event ingestion.
+4. Identify relevant Event IDs and affected accounts.
+5. Examine timestamps, logon types, source addresses, and event fields.
+6. Validate SIEM alerts against original Windows event evidence.
+7. Determine whether activity is expected or suspicious.
+8. Document findings, limitations, and recommended actions.
+9. Preserve screenshots as investigation evidence.
