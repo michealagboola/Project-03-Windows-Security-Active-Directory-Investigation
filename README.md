@@ -112,3 +112,112 @@ These events represent the investigation scope. Not every listed event has been 
 7. Determine whether activity is expected or suspicious.
 8. Document findings, limitations, and recommended actions.
 9. Preserve screenshots as investigation evidence.
+
+
+    ## 8. Investigations
+
+### Investigation 01 — Active Directory Deployment and Configuration
+
+- Windows Server 2022 deployment.
+- Active Directory Domain Services installation.
+- Domain Controller configuration.
+- Domain creation: `soclab.test`.
+- Domain and DNS validation.
+
+**Status:** Completed.
+
+### Investigation 02 — Active Directory Account and Group Management
+
+- Domain user configuration.
+- Organizational Unit configuration.
+- Security group configuration.
+- Group membership validation.
+
+**Status:** Initial configuration and validation completed.
+
+### Investigation 03 — Windows Authentication Investigation
+
+- Windows Logon audit policy validation.
+- Controlled failed workstation unlock.
+- Successful workstation unlock.
+- Windows Security Event ID 4625 investigation.
+- Windows Security Event ID 4624 investigation.
+- Wazuh event ingestion validation.
+- SIEM alert interpretation.
+
+**Status:** Initial investigation completed.
+
+## 9. Investigation 03 — Failed and Successful Windows Unlocks
+
+### Objective
+
+Investigate controlled Windows authentication activity on the Active Directory Domain Controller and validate its visibility in Wazuh SIEM.
+
+### A. Failed Authentication — Event ID 4625
+
+A controlled incorrect-password attempt was performed during a workstation unlock on AD-DC01.
+
+| Evidence Field | Observed Value |
+|---|---|
+| Event ID | 4625 |
+| Target Account | SOCLAB\Administrator |
+| Logon Type | 7 — Unlock |
+| Workstation | AD-DC01 |
+| Source Address | 127.0.0.1 |
+| Status | 0xc000006d |
+| SubStatus | 0xc000006a |
+| Windows Event Record ID | 5109 |
+| Wazuh Agent ID | 004 |
+| Wazuh Rule ID | 60122 |
+| Wazuh Alert Level | 5 |
+
+**Findings:**
+
+- Windows recorded the failed workstation authentication.
+- Status `0xc000006d` indicated a logon failure.
+- SubStatus `0xc000006a` indicated an incorrect password.
+- Wazuh generated a level 5 authentication failure alert.
+- The activity was consistent with the controlled incorrect-password test.
+
+### B. Successful Authentication — Event ID 4624
+
+A successful workstation unlock was subsequently generated using the correct Administrator credentials.
+
+| Evidence Field | Observed Value |
+|---|---|
+| Event ID | 4624 |
+| Target Account | SOCLAB\Administrator |
+| Logon Type | 7 — Unlock |
+| Workstation | AD-DC01 |
+| Wazuh Agent ID | 004 |
+| Matched Logon ID | 0x2611fa |
+
+Two successful unlock-related records were observed in Windows with different Logon IDs.
+
+The Logon ID `0x2611fa` matched the corresponding Wazuh event, validating successful event ingestion from the Domain Controller.
+
+### C. Analyst Assessment
+
+Both activities were consistent with controlled local authentication testing.
+
+The failed and successful events were investigated independently. No assumption was made that they represented a single authentication sequence.
+
+The failed event included MITRE ATT&CK technique T1531 in Wazuh rule metadata. However, the event evidence did not demonstrate account removal.
+
+This demonstrates the importance of validating SIEM rule metadata against actual event evidence before reaching a conclusion.
+
+### D. Investigation Conclusion
+
+The investigation demonstrated the ability to:
+
+- Validate Windows authentication auditing.
+- Identify successful and failed logons.
+- Interpret Windows authentication status codes.
+- Analyze workstation unlock activity.
+- Validate Domain Controller event ingestion.
+- Correlate Windows and Wazuh event fields.
+- Distinguish alert metadata from observed security activity.
+
+**Assessment:** Expected controlled laboratory activity based on the available evidence.
+
+**Limitation:** Dashboard timezone configuration was not independently verified, and exact cross-system timestamp alignment was not established.
