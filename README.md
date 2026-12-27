@@ -103,18 +103,18 @@ These events represent the investigation scope. Not every listed event has been 
 
 ## 7. Investigation Workflow
 
-1. Generate or identify security activity.
-2. Collect Windows Security Event Logs.
+1. Generate or identify controlled security activity.
+2. Collect and examine Windows Security Event Logs.
 3. Verify Wazuh agent connectivity and event ingestion.
-4. Identify relevant Event IDs and affected accounts.
-5. Examine timestamps, logon types, source addresses, and event fields.
-6. Validate SIEM alerts against original Windows event evidence.
-7. Determine whether activity is expected or suspicious.
-8. Document findings, limitations, and recommended actions.
-9. Preserve screenshots as investigation evidence.
+4. Identify relevant Event IDs, affected accounts, and event types.
+5. Examine timestamps, logon types, source addresses, and relevant event fields.
+6. Correlate Windows Security events with Wazuh records using identifiers such as Logon IDs.
+7. Validate SIEM alerts against the original Windows event evidence.
+8. Assess whether the activity is expected, suspicious, or requires further investigation.
+9. Document findings, limitations, and recommended follow-up actions.
+10. Preserve screenshots as investigation evidence.
 
-
-    ## 8. Investigations
+## 8. Investigations
 
 ### Investigation 01 — Active Directory Deployment and Configuration
 
@@ -143,7 +143,8 @@ These events represent the investigation scope. Not every listed event has been 
 - Windows Security Event ID 4625 investigation.
 - Windows Security Event ID 4624 investigation.
 - Wazuh event ingestion validation.
-- SIEM alert interpretation.
+- Windows-to-Wazuh event correlation using Logon IDs.
+- SIEM alert interpretation and evidence-based assessment.
 
 **Status:** Initial investigation completed.
 
