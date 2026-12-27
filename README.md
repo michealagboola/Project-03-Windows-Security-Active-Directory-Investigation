@@ -74,8 +74,8 @@ The Domain Controller forwards security events through its Wazuh agent to the Wa
 - Wazuh SIEM
 - Wazuh Agent
 - VirtualBox
-- MITRE ATT&CK
-- GitHub
+- MITRE ATT&CK — Reviewed SIEM rule technique metadata and assessed it against event evidence.
+- GitHub — Project documentation, investigation reporting, and screenshot evidence management.
 
 ## 6. Windows Security Events Under Investigation
 
