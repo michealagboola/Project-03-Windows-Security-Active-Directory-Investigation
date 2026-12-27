@@ -39,27 +39,36 @@ Rather than focusing solely on Active Directory administration, this project emp
 
 ## 4. Lab Architecture
 
+The investigation environment uses an isolated VirtualBox internal network named `SOC-LAB-LAN`.
+
+**Network:** `192.168.56.0/24`
+
 ```text
-          Isolated VirtualBox Environment
-                  SOC-LAB-LAN
-               192.168.56.0/24
-                       |
-          +------------+------------+
-          |                         |
- Windows Server 2022          Ubuntu Server
-      AD-DC01                  wazuh-server
-  192.168.56.20               192.168.56.10
-          |                         |
- Active Directory DS          Wazuh Manager
- Windows Security Logs       Wazuh Dashboard
- Wazuh Agent                  Security Monitoring
-          |                         |
-          +-------------------------+
-             Security Event
-                Collection
+             Isolated VirtualBox Environment
+                       SOC-LAB-LAN
+                    192.168.56.0/24
+                            |
+             +--------------+--------------+
+             |                             |
+      Windows Server 2022             Ubuntu Server
+          AD-DC01                      wazuh-server
+       192.168.56.20                  192.168.56.10
+             |                             |
+    Active Directory DS              Wazuh Manager
+    Windows Security Logs             Wazuh Dashboard
+    Wazuh Agent                       Security Monitoring
+             |                             ^
+             |                             |
+             +---- Security Events --------+
+                   Agent forwarding
 ```
 
-The Domain Controller forwards security events through its Wazuh agent to the Wazuh manager for centralized monitoring and investigation.
+**Event collection flow:**
+
+1. Windows Server generates Security events.
+2. The Wazuh Agent collects configured Windows event channels.
+3. The agent forwards collected events to the Wazuh Manager.
+4. Wazuh processes and presents relevant security events through its dashboard.
 
 
 ## 5. Tools and Technologies
