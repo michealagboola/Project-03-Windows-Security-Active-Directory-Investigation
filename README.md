@@ -208,11 +208,19 @@ This demonstrates the importance of validating SIEM rule metadata against actual
 
 ### D. Investigation Conclusion
 
+The investigation confirmed that Windows Security Event Logs captured both failed and successful workstation unlock activity on the Active Directory Domain Controller.
+
+Wazuh successfully ingested the relevant authentication events from agent `004`.
+
 The investigation demonstrated the ability to:
 
-- Validate Windows authentication auditing.
-- Identify successful and failed logons.
-- Interpret Windows authentication status codes.
+- Validate Windows authentication auditing and event collection.
+- Distinguish successful authentication (Event ID 4624) from failed authentication (Event ID 4625).
+- Interpret Windows authentication status and substatus codes.
+- Identify Logon Type 7 workstation unlock activity.
+- Correlate Windows Security events with Wazuh SIEM records using Logon IDs.
+- Evaluate SIEM alert metadata against underlying event evidence.
+- Document findings without overstating what the available evidence proves.
 
 
 ## 10. Evidence
