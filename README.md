@@ -23,19 +23,21 @@ Rather than focusing solely on Active Directory administration, this project emp
 
 ## 3. Lab Environment
 
-| Component | Configuration |
-|---|---|
+| **Component** | **Configuration** |
+| --- | --- |
 | Virtualization | Oracle VirtualBox |
-| Internal Network | SOC-LAB-LAN |
-| Domain | soclab.test |
-| NetBIOS Domain | SOCLAB |
-| Domain Controller | AD-DC01 |
-| Operating System | Windows Server 2022 |
-| Domain Controller IP | 192.168.56.20 |
-| SIEM | Wazuh |
-| Wazuh Manager IP | 192.168.56.10 |
-| Wazuh Agent ID | 004 |
-| Network Range | 192.168.56.0/24 |
+| Internal Network | `SOC-LAB-LAN` |
+| Network Range | `192.168.56.0/24` |
+| Domain | `soclab.test` |
+| NetBIOS Domain | `SOCLAB` |
+| Domain Controller | `AD-DC01` |
+| Domain Controller OS | Windows Server 2022 |
+| Domain Controller IP | `192.168.56.20` |
+| SIEM Platform | Wazuh |
+| Wazuh Manager Hostname | `wazuh-server` |
+| Wazuh Server OS | Ubuntu Server 24.04.5 LTS |
+| Wazuh Manager IP | `192.168.56.10` |
+| Wazuh Agent ID | `004` |
 
 ## 4. Lab Architecture
 
