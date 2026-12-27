@@ -213,6 +213,68 @@ The investigation demonstrated the ability to:
 - Validate Windows authentication auditing.
 - Identify successful and failed logons.
 - Interpret Windows authentication status codes.
+
+
+## 10. Evidence
+
+Investigation screenshots are stored in the `Screenshots/` directory.
+
+### Authentication Investigation Evidence
+
+| Screenshot | Description |
+|---|---|
+| `25-wazuh-ad-failed-logon-4625a.png` | Wazuh failed authentication event |
+| `25-wazuh-ad-failed-logon-4625b.png` | Wazuh failed authentication event |
+| `26-windows-successful-unlock-4624.png` | Windows successful unlock evidence |
+| `27-wazuh-successful-unlock-4624.png` | Wazuh successful unlock ingestion |
+
+Additional screenshots document the Active Directory configuration and account/group investigation.
+
+## 11. SOC Skills Demonstrated
+
+- Windows Security Event Log analysis
+- Active Directory security monitoring
+- Windows authentication investigation
+- SIEM alert analysis and validation
+- Wazuh agent and event ingestion verification
+- Windows audit policy configuration
+- Event field correlation
+- MITRE ATT&CK interpretation
+- Evidence collection
+- Security investigation documentation
+
+## 12. Project Status
+
+**Current Phase:** Active Directory Security Monitoring and Authentication Investigation.
+
+### Completed
+
+- [x] Windows Server deployment
+- [x] Active Directory Domain Controller configuration
+- [x] Domain creation
+- [x] Initial user and group configuration
+- [x] Wazuh agent deployment on Domain Controller
+- [x] Wazuh agent connectivity validation
+- [x] Windows Logon auditing validation
+- [x] Failed authentication investigation
+- [x] Successful authentication investigation
+- [x] Initial SIEM event correlation
+
+### Upcoming
+
+- [ ] Account lockout investigation
+- [ ] Account creation and modification event investigation
+- [ ] Security group membership change investigation
+- [ ] Privilege-related event investigation
+- [ ] Suspicious account activity investigation
+- [ ] Kerberos authentication investigation
+- [ ] Final investigation report
+
+## 13. Project Purpose
+
+This project is part of a hands-on SOC Analyst portfolio focused on developing practical skills in security monitoring, alert triage, Windows endpoint investigation, Active Directory security, and evidence-based incident analysis.
+
+All activity is conducted within a controlled laboratory environment.
 - Analyze workstation unlock activity.
 - Validate Domain Controller event ingestion.
 - Correlate Windows and Wazuh event fields.
