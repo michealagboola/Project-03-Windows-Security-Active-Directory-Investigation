@@ -79,27 +79,27 @@ The Domain Controller forwards security events through its Wazuh agent to the Wa
 
 ## 6. Windows Security Events Under Investigation
 
-| Event ID | Description |
-|---|---|
+| **Event ID** | **Description** |
+| ------------ | --------------- |
 | 4624 | Successful logon |
 | 4625 | Failed logon |
 | 4634 | Account logoff |
 | 4672 | Special privileges assigned to a new logon |
 | 4720 | User account created |
 | 4722 | User account enabled |
-| 4723 | Password change attempted |
-| 4724 | Password reset attempted |
+| 4723 | Attempt to change an account password |
+| 4724 | Attempt to reset an account password |
 | 4725 | User account disabled |
 | 4726 | User account deleted |
 | 4728 | Member added to a security-enabled global group |
 | 4732 | Member added to a security-enabled local group |
 | 4740 | User account locked out |
-| 4768 | Kerberos authentication ticket requested |
-| 4769 | Kerberos service ticket requested |
+| 4768 | Kerberos authentication ticket requested (TGT) |
+| 4769 | Kerberos service ticket requested (TGS) |
 | 4771 | Kerberos pre-authentication failed |
-| 4776 | Domain controller attempted credential validation |
+| 4776 | NTLM credential validation attempted |
 
-These events represent the investigation scope. Not every listed event has been generated or validated.
+These events represent the investigation scope. Not every listed event has been generated or validated in this lab. Event coverage will be expanded as additional investigations are completed.
 
 ## 7. Investigation Workflow
 
